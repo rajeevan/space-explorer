@@ -164,7 +164,7 @@ export class Hud {
       <nav aria-label="${t('missions')}">${stops.filter((s) => s.mission).map((s) => `<button data-do="to" data-id="${s.id}" class="${here(s.id)}">${got(s.id)}<span>${esc(stopText(s.id).name)}</span></button>`).join('')}</nav>`;
     const sky = this.$('.sky'), { width: w, height: h } = sky.getBoundingClientRect(), tall = h > w * 0.9, n = 9;
     const lift = (i) => (tall && i > 2 ? i + 0.4 : i), along = (i) => (tall ? h - 20 - ((lift(i) + 0.35) / n) * (h - 34) : 40 + ((i + 0.35) / (n - 0.35)) * (w - 90));
-    const lanes = { mercury: 0.24, venus: 0.7, mars: 0.28, jupiter: 0.72, saturn: 0.27, uranus: 0.7, neptune: 0.34, sun: tall ? 0.7 : 0.5 }, size = { sun: 96, mercury: 34, venus: 48, mars: 42, jupiter: 76, saturn: 80, uranus: 56, neptune: 54, day: 52, moon: 40, seasons: 58 };
+    const lanes = { mercury: 0.24, venus: tall ? 0.7 : 0.57, mars: 0.28, jupiter: 0.72, saturn: 0.27, uranus: 0.7, neptune: 0.34, sun: tall ? 0.7 : 0.5 }, size = { sun: 96, mercury: 34, venus: 48, mars: 42, jupiter: 76, saturn: 80, uranus: 56, neptune: 54, day: 52, moon: 40, seasons: 58 };
     const z = Math.min(1.25, (tall ? h / 620 : Math.min(w / 900, h / 330)));
     const bow = (f) => (tall ? h : w) * 0.05 * (1 - (2 * f - 1) ** 2);
     const spot = (i, f) => (tall ? [f * w, along(i) - bow(f) + h * 0.03] : [along(i) + bow(f) - w * 0.03, f * h]);
